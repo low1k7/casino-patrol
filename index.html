@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIN PATROL</title>
+    <style>
+        /* Основные стили страницы */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Фон страницы - КОСМИЧЕСКИЙ СТИЛЬ с картинки */
+        body {
+            /* Глубокий сине-фиолетовый градиент как на фоне постера */
+            background: radial-gradient(circle at 50% 30%, #2b1055, #1d0933, #000000);
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            padding-top: 50px;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        /* Добавляем "звезды" или свечение на фоне */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
+        /* Стили для карточки - ЭФФЕКТ СТЕКЛА */
+        .card {
+            background: rgba(20, 20, 40, 0.7); /* Полупрозрачный темный фон */
+            backdrop-filter: blur(10px); /* Размытие фона под карточкой */
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(138, 43, 226, 0.3); /* Фиолетовое свечение */
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Заголовок SPIN PATROL - МЕТАЛЛИЧЕСКИЙ СТИЛЬ */
+        .card h1 {
+            font-size: 42px; /* Увеличил размер */
+            font-weight: 900;
+            margin-bottom: 10px;
+            margin-top: 0;
+            text-transform: uppercase;
+            font-style: italic; /* Курсив для динамики */
+            /* Градиентный текст (серебро/металл) */
+            background: linear-gradient(to bottom, #ffffff 0%, #b4b4b4 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Тень для объема */
+            filter: drop-shadow(0px 4px 0px #444);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        /* Подзаголовок Bonus */
+        .card h2 {
+            font-size: 20px;
+            color: #FFC107;
+            margin-bottom: 40px;
+            margin-top: 5px;
+            text-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid #FFC107;
+            display: inline-block;
+        }
+
+        /* Общие стили кнопки */
+        .my-button {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            padding: 20px 10px; 
+            margin-bottom: 15px;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            width: 100%;
+            box-sizing: border-box;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.2);
+            text-shadow: 0 2px 2px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        /* Стилизация под Sweet Bonanza (Розовый/Красный) */
+        .btn-sweet {
+            background: linear-gradient(45deg, #ff0055, #ff5e9a);
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+        }
+
+        /* Стилизация под Sugar Rush (Фиолетовый) */
+        .btn-sugar {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        /* Стилизация под Zeus/General (Золотой) */
+        .btn-gold {
+            background: linear-gradient(45deg, #FFC107, #FF9800);
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+            color: #111; /* Темный текст на золоте лучше читается */
+            text-shadow: none;
+        }
+
+        .btn-text {
+            z-index: 2;
+        }
+
+        /* Блик на кнопках */
+        .my-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .my-button:hover::after {
+            left: 100%;
+        }
+
+        /* Эффекты нажатия */
+        .my-button:active {
+            transform: scale(0.98);
+        }
+        
+        .my-button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+        
+        /* Место для иконки (можно вставить ссылку на картинку) */
+        .btn-icon {
+            position: absolute;
+            height: 35px;
+            width: 35px;
+            object-fit: contain;
+            left: 20px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3));
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <h1>SPIN<br>PATROL</h1>
+
+        <h2>Bonus 600%: SPINS600</h2>
+
+        <a href="https://1wpozt.com/v3/2451/rocket-queen?p=cddj" class="my-button btn-sweet" target="_blank">
+            <img src="icon1.png" alt="" class="btn-icon icon-left"> 
+            <span class="btn-text">SWEET BONANZA</span>
+        </a>
+
+        <a href="https://1wpozt.com/v3/aggressive-casino?p=7e0d" class="my-button btn-sugar" target="_blank">
+             <img src="icon.webp" alt="" class="btn-icon icon-left">
+            <span class="btn-text">MINE DROP</span>
+        </a>
+        
+        <a href="https://1wycnz.life/?open=register&p=7tty&sub1=spins" class="my-button btn-gold" target="_blank">
+            <img src="" alt="" class="">
+            <span class="btn-text">PLAY NOW</span>
+        </a>
+
+    </div>
+
+</body>
+</html>
